@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Smart Study Assistant</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        textarea {
+            width: 90%;
+            height: 100px;
+            padding: 10px;
+        }
+
+        button {
+            background: #4f46e5;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #answer {
+            margin-top: 20px;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎓 AI Smart Study Assistant</h1>
+
+    <p>Your Personal AI Study Partner</p>
+
+    <textarea id="question"
+    placeholder="Ask your study question here..."></textarea>
+
+    <br><br>
+
+    <button onclick="askQuestion()">Ask AI</button>
+
+    <div id="answer"></div>
+
+</div>
+
+<script>
+async function askQuestion() {
+
+    const question = document.getElementById("question").value;
+
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({question: question})
+    });
+
+    const data = await response.json();
+
+    document.getElementById("answer").innerText = data.answer;
+}
+</script>
+
+</body>
+</html>
